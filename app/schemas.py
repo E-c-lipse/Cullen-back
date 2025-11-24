@@ -1,5 +1,5 @@
 from datetime import date, datetime
-from typing import List, Optional
+from typing import Dict, List, Literal, Optional
 
 from pydantic import BaseModel
 
@@ -108,6 +108,41 @@ class InventoryRead(InventoryBase):
         orm_mode = True
 
 
+class InventorySummary(BaseModel):
+    hospital_id: int
+    hospital_name: str
+    blood_type_id: int
+    blood_type_code: str
+    volume_ml: int
+
+
+class UserSummary(BaseModel):
+    user_id: int
+    name: str
+    credits: int
+    hospital_id: int
+    hospital_name: str
+    total_donations: int
+    total_redemptions: int
+
+
+class HistoryEntry(BaseModel):
+    timestamp: datetime
+    entry_type: Literal["donation", "redemption"]
+    hospital_name: str
+    volume_ml: int
+    credits_change: int
+
+
+class UserHistoryResponse(BaseModel):
+    user_id: int
+    entries: List[HistoryEntry]
+
+
+class UserHospitalUpdate(BaseModel):
+    hospital_id: int
+
+
 class RequestBase(BaseModel):
     user_id: int
     blood_type_id: int
@@ -206,3 +241,74 @@ class DatasetSeedResponse(BaseModel):
     created_users: int
     created_donations: int
     created_inventory_batches: int
+
+
+class RegionClustersResponse(BaseModel):
+    clusters: Dict[str, List[int]]
+
+
+class HospitalSuggestion(BaseModel):
+    hospital_id: int
+    hospital_name: str
+    distance_km: float
+    available_volume_ml: int
+
+
+class NearestHospitalsResponse(BaseModel):
+    origin_hospital_id: int
+    origin_hospital_name: str
+    suggestions: List[HospitalSuggestion]
+    required_volume_ml: int
+
+
+class FlowAllocation(BaseModel):
+    hospital_id: int
+    allocated_volume_ml: int
+
+
+class FlowEvaluationRequest(BaseModel):
+    user_id: int
+    blood_type_id: int
+    required_volume_ml: int
+
+
+class FlowEvaluationResponse(BaseModel):
+    user_id: int
+    blood_type_id: int
+    requested_volume_ml: int
+    fulfilled_volume_ml: int
+    total_available_volume_ml: int
+    allocations: List[FlowAllocation]
+
+
+class MSTEdge(BaseModel):
+    from_hospital_id: int
+    to_hospital_id: int
+    distance_km: float
+
+
+class MSTResponse(BaseModel):
+    macro_region: Optional[str]
+    edges: List[MSTEdge]
+    total_distance_km: float
+    concept: str
+
+
+class InventoryAdjustmentRequest(BaseModel):
+    hospital_id: int
+    blood_type_id: int
+    delta_volume_ml: int
+
+
+class InventoryDeltaRequest(BaseModel):
+    volume_ml: int
+
+
+class RequestConfirmPayload(BaseModel):
+    hospital_id: int
+
+
+class RequestConfirmResponse(BaseModel):
+    request: RequestRead
+    redemption: RedemptionRead
+    user_credits: int

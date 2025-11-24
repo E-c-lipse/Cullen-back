@@ -30,6 +30,15 @@ def reward_donation(db: Session, donation: Donation, user: User | None = None, b
 
 
 def spend_credits(db: Session, user: User, amount: int, reason: str, redemption_id: int | None = None) -> None:
+    if amount <= 0:
+        raise ValueError("amount must be positive")
+
+    if user.credits is None:
+        user.credits = 0
+
+    if user.credits < amount:
+        raise ValueError("Insufficient credits")
+
     user.credits -= amount
     transaction = CreditTransaction(
         user_id=user.id,
