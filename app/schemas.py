@@ -19,7 +19,7 @@ class HospitalRead(HospitalBase):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class BloodTypeBase(BaseModel):
@@ -36,7 +36,7 @@ class BloodTypeRead(BloodTypeBase):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class UserBase(BaseModel):
@@ -65,7 +65,7 @@ class UserRead(BaseModel):
     hospital_id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class DonationBase(BaseModel):
@@ -85,7 +85,7 @@ class DonationRead(DonationBase):
     id: int
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class InventoryBase(BaseModel):
@@ -105,7 +105,7 @@ class InventoryRead(InventoryBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class InventorySummary(BaseModel):
@@ -161,7 +161,7 @@ class RequestRead(RequestBase):
     matched_inventory_id: Optional[int]
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class RedemptionBase(BaseModel):
@@ -183,7 +183,7 @@ class RedemptionRead(RedemptionBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class CreditTransactionBase(BaseModel):
@@ -203,7 +203,7 @@ class CreditTransactionRead(CreditTransactionBase):
     created_at: datetime
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 
 class HospitalSeed(BaseModel):
@@ -289,9 +289,9 @@ class MSTEdge(BaseModel):
 
 class MSTResponse(BaseModel):
     macro_region: Optional[str]
+    nodes: List[HospitalRead]
     edges: List[MSTEdge]
     total_distance_km: float
-    concept: str
 
 
 class InventoryAdjustmentRequest(BaseModel):

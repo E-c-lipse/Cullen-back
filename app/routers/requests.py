@@ -9,7 +9,7 @@ from app.models import BloodType, Hospital, Redemption, Request, User
 from app.services.credits import calculate_donation_credits, spend_credits
 from app.services.flow import evaluate_request_flow
 from app.services.inventory import InventoryAdjustmentError, adjust_inventory_total
-from app.services.mst import build_mst, mst_concept_summary
+from app.services.mst import build_mst
 
 router = APIRouter()
 
@@ -122,5 +122,5 @@ def get_mst(
     db: Session = Depends(get_db),
 ):
     payload = build_mst(db, macro_region=macro_region)
-    payload["concept"] = mst_concept_summary()
+    payload["nodes"] = [schemas.HospitalRead.model_validate(node) for node in payload["nodes"]]
     return schemas.MSTResponse(**payload)

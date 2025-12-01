@@ -14,6 +14,19 @@ from app.services.credits import calculate_donation_credits
 router = APIRouter()
 
 
+@router.post("/login", response_model=schemas.UserRead)
+def login_user(name: str = Query(..., min_length=1), db: Session = Depends(get_db)):
+    """
+    Simple login: check if user exists by name (exact match, case-insensitive)
+    Returns user data if found, 404 if not found
+    """
+    user = db.query(User).filter(func.lower(User.name) == func.lower(name)).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="Usuario no encontrado")
+    return user
+
+
+
 @router.get("/{user_id}/summary", response_model=schemas.UserSummary)
 def get_user_summary(user_id: int, db: Session = Depends(get_db)):
     user = db.get(User, user_id)

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from sqlalchemy import Column, Date, DateTime, Enum, Float, ForeignKey, Integer, String
+from sqlalchemy import Column, Date, DateTime, Enum, Float, ForeignKey, Integer, String, Numeric
 from sqlalchemy.orm import relationship
 
 from app.database import Base
@@ -12,8 +12,8 @@ class Hospital(Base):
     id = Column(Integer, primary_key=True, index=True)
     name = Column(String, nullable=False)
     department = Column(String, nullable=False)
-    latitude = Column(Float, nullable=False)
-    longitude = Column(Float, nullable=False)
+    latitude = Column(Numeric(20, 16), nullable=False)
+    longitude = Column(Numeric(20, 16), nullable=False)
 
     users = relationship("User", back_populates="hospital")
     donations = relationship("Donation", back_populates="hospital")

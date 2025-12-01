@@ -56,6 +56,7 @@ def build_mst(
     if len(hospitals) <= 1:
         return {
             "macro_region": macro_region,
+            "nodes": hospitals,
             "edges": [],
             "total_distance_km": 0.0,
         }
@@ -83,14 +84,7 @@ def build_mst(
 
     return {
         "macro_region": macro_region,
+        "nodes": hospitals,
         "edges": mst_edges,
         "total_distance_km": round(total_distance, 3),
     }
-
-
-def mst_concept_summary() -> str:
-    return (
-        "El Árbol de Expansión Mínima (MST) conecta todos los hospitales minimizando la distancia total. "
-        "Cada arista representa una conexión logística prioritaria para mover sangre entre hospitales, "
-        "reduciendo costos y tiempos de traslado al evitar ciclos innecesarios."
-    )
